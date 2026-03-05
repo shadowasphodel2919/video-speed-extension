@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Speed Controller</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>⚡ Video Speed</h1>
+      <div class="video-status" id="videoStatus">
+        <span class="status-dot"></span>
+        <span id="videoCount">Detecting...</span>
+      </div>
+    </div>
+
+    <div class="speed-display">
+      <div class="speed-value" id="speedValue">1.00x</div>
+      <div class="speed-label">Current Speed</div>
+    </div>
+
+    <div class="speed-slider">
+      <input type="range" id="speedSlider" min="0.25" max="6" step="0.25" value="1">
+      <div class="slider-markers">
+        <span>0.25x</span>
+        <span>1.00x</span>
+        <span>6.00x</span>
+      </div>
+    </div>
+
+    <div class="preset-buttons">
+      <button class="preset-btn" data-speed="0.5">0.5x</button>
+      <button class="preset-btn" data-speed="0.75">0.75x</button>
+      <button class="preset-btn active" data-speed="1">1x</button>
+      <button class="preset-btn" data-speed="1.5">1.5x</button>
+      <button class="preset-btn" data-speed="2">2x</button>
+      <button class="preset-btn" data-speed="3">3x</button>
+      <button class="preset-btn" data-speed="4">4x</button>
+      <button class="preset-btn" data-speed="6">6x</button>
+    </div>
+
+    <div class="controls">
+      <button class="control-btn" id="decreaseBtn" title="Decrease speed">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <button class="control-btn reset-btn" id="resetBtn" title="Reset to 1x">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
+          <path d="M21 3v5h-5"></path>
+          <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
+          <path d="M3 21v-5h5"></path>
+        </svg>
+      </button>
+      <button class="control-btn" id="increaseBtn" title="Increase speed">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <div class="shortcuts">
+      <p class="shortcuts-title">Keyboard Shortcuts</p>
+      <div class="shortcut-item">
+        <kbd>Ctrl+Shift+→</kbd>
+        <span>Increase speed</span>
+      </div>
+      <div class="shortcut-item">
+        <kbd>Ctrl+Shift+←</kbd>
+        <span>Decrease speed</span>
+      </div>
+      <div class="shortcut-item">
+        <kbd>Ctrl+Shift+0</kbd>
+        <span>Reset speed</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>
